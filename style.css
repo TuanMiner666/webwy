@@ -1,0 +1,45 @@
+/* Reset CSS cơ bản */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; color: #333; padding: 20px; }
+
+/* Thao tác hiển thị */
+.text-center { text-align: center; }
+.container { max-width: 600px; margin: 100px auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+h1 { margin-bottom: 20px; color: #2c3e50; }
+p { color: #666; margin-bottom: 30px; }
+
+/* Màn hình Welcome */
+.welcome-actions { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+.or-text { font-style: italic; color: #999; }
+
+/* Nút bấm xịn */
+.btn { padding: 12px 24px; font-size: 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+.btn-primary { background-color: #3498db; color: white; }
+.btn-primary:hover { background-color: #2980b9; }
+.btn-success { background-color: #2ecc71; color: white; }
+.btn-success:hover { background-color: #27ae60; }
+.btn-full { width: 100%; margin-top: 10px; }
+
+/* GIAO DIỆN CHÍNH (DASHBOARD) - Ẩn mặc định */
+#main-dashboard { display: none; max-width: 1200px; margin: 0 auto; gap: 20px; }
+
+.dashboard-layout { display: flex; }
+.sidebar { flex: 1; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); height: fit-content; }
+.main-content { flex: 2; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+
+/* Form nhập liệu bên trái */
+.form-group { margin-bottom: 15px; text-align: left; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 5px; color: #555; }
+.form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+
+/* Khu vực thống kê bên phải */
+.content-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f4f6f9; }
+#search-bar { width: 50%; padding: 10px; border: 1px solid #3498db; border-radius: 6px; font-size: 14px; }
+
+/* Thẻ hiển thị dữ liệu JSON */
+.data-grid { display: flex; flex-direction: column; gap: 15px; }
+.data-item { background: #f8f9fa; border-left: 5px solid #2ecc71; padding: 15px; border-radius: 4px; text-align: left; position: relative; }
+.data-item h3 { color: #2c3e50; margin-bottom: 5px; }
+.data-item a { color: #3498db; text-decoration: none; font-size: 14px; display: inline-block; margin-bottom: 8px; }
+.data-item a:hover { text-decoration: underline; }
+.data-item p { margin-bottom: 0; font-size: 14px; color: #555; }

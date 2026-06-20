@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Knowledge Manager</title>
+    <!-- Đường dây nối file CSS để trang trí -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- KHỐI 1: MÀN HÌNH CHUẨN BỊ (Hiện đầu tiên) -->
+    <div id="welcome-screen" class="container text-center">
+        <h1>Welcome to AI Manager</h1>
+        <p>Vui lòng nạp file dữ liệu JSON của bạn hoặc bắt đầu một kho mới:</p>
+        
+        <div class="welcome-actions">
+            <!-- Nút chọn file JSON có sẵn -->
+            <input type="file" id="file-input" accept=".json" style="display: none;" onchange="nhapFileJson()">
+            <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">📁 Nhập File JSON Có Sẵn</button>
+            
+            <span class="or-text">hoặc</span>
+            
+            <!-- Nút tạo mới trống không -->
+            <button class="btn btn-success" onclick="taoKhoMoi()">🆕 Tạo Kho Dữ Liệu Mới</button>
+        </div>
+    </div>
+
+    <!-- KHỐI 2: GIAO DIỆN CHÍNH (Mặc định bị ẩn, hiện sau khi nạp/tạo mới) -->
+    <div id="main-dashboard" class="dashboard-layout">
+        
+        <!-- Cột trái: Form nhập dữ liệu -->
+        <div class="sidebar">
+            <h2>➕ Thêm Dữ Liệu</h2>
+            <div class="form-group">
+                <label>Tên chữ / Từ khóa chính:</label>
+                <input type="text" id="input-ten" placeholder="Ví dụ: Globalization, Sunflower Land...">
+            </div>
+            <div class="form-group">
+                <label>Đường link (URL):</label>
+                <input type="url" id="input-link" placeholder="https://...">
+            </div>
+            <div class="form-group">
+                <label>Chú thích chi tiết:</label>
+                <textarea id="input-chuthich" rows="4" placeholder="Nhập nội dung chú thích tại đây..."></textarea>
+            </div>
+            
+            <!-- Nút xử lý -->
+            <button class="btn btn-success btn-full" onclick="themDuLieuMoi()">Thêm Vào Kho Local</button>
+            <hr>
+            <!-- Nút xuất file JSON để lưu lại -->
+            <button class="btn btn-primary btn-full" onclick="xuatFileJson()">💾 Xuất File JSON Về Máy</button>
+        </div>
+
+        <!-- Cột phải: Bảng thống kê hiển thị dữ liệu và Tìm kiếm -->
+        <div class="main-content">
+            <div class="content-header">
+                <h2>📊 BẢNG THỐNG KÊ DỮ LIỆU</h2>
+                <!-- Ô tìm kiếm kí tự, từ khóa -->
+                <input type="text" id="search-bar" oninput="timKiemLocal()" placeholder="🔍 Tìm theo tên chữ, từ, chú thích...">
+            </div>
+
+            <!-- Nơi JavaScript sẽ tự động đổ các thẻ dữ liệu vào đây -->
+            <div id="data-list" class="data-grid">
+                <!-- Thẻ dữ liệu mẫu sẽ hiện ở đây -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Đường dây nối file JavaScript để chạy lệnh -->
+    <script src="script.js"></script>
+</body>
+</html>
